@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOGOMINT — Online Logo Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Toast Banner -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand-logo" id="nav-home-btn">
+        <span class="brand-mark">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#mintLogoGrad)" />
+            <path d="M10 25V11L18 18L26 11V25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="25" r="2.5" fill="#10b981" />
+            <defs>
+              <linearGradient id="mintLogoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#7c3aed" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">LOGOMINT</span>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <button type="button" class="nav-link active" data-tab="studio">Bosh sahifa</button>
+        <button type="button" class="nav-link" data-tab="templates">Shablonlar</button>
+        <button type="button" class="nav-link" data-tab="my-projects">
+          Loyihalarim <span class="pill-count" id="projects-count-badge">0</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="favorites">
+          Sevimlilar <span class="pill-count" id="favs-count-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="open-editor-topbar-btn" class="btn btn-primary btn-sm">
+          <i data-lucide="pen-tool"></i>
+          <span>Logo yaratish</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LANDING & TEMPLATES VIEW                                          -->
+  <!-- ===================================================================== -->
+  <main id="landing-view" class="landing-view">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <span class="hero-tag">
+            <i data-lucide="sparkles"></i>
+            <span>Professional Online Logo Studiyasi</span>
+          </span>
+          <h1 class="hero-title">O‘z brendingizni yarating</h1>
+          <p class="hero-desc">
+            Zamonaviy HTML5 Canvas editori, 10 ta kategoriya bo‘yicha tayyor logo namunalari, shaffof fon va PNG, JPG hamda SVG formatlarida tezkor yuklab olish imkoniyati.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" id="hero-create-logo-btn" class="btn btn-primary btn-lg">
+              <i data-lucide="wand-2"></i>
+              <span>Logo yaratish</span>
+            </button>
+            <a href="#categories-section" class="btn btn-secondary btn-lg">
+              <span>Namunalarni ko‘rish</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Interactive Hero Preview Card -->
+        <div class="hero-preview-card">
+          <div class="preview-card-top">
+            <span class="dot-green"></span>
+            <span>Real-time Canvas Studio</span>
+          </div>
+          <div class="hero-sample-stage" id="hero-sample-stage"></div>
+          <div class="hero-sample-footer">
+            <strong id="hero-sample-title">Vortex Labs</strong>
+            <button type="button" id="hero-edit-sample-btn" class="link-btn">
+              Shablonda tahrirlash <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories & Sample Logos Section -->
+    <section id="categories-section" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">10 TA YO‘NALISH</span>
+            <h2>Logo kategoriyalari va namunalari</h2>
+            <p>Kategoriyani tanlang, namunani sevimlilarga saqlang yoki darhol editorda tahrirlang.</p>
+          </div>
+        </div>
+
+        <!-- 10 Required Category Pills -->
+        <div class="category-pills" id="category-pills"></div>
+
+        <!-- Sample Logos Grid -->
+        <div id="sample-logos-grid" class="templates-grid"></div>
+      </div>
+    </section>
+
+    <!-- Saved Projects & Favorites Showcase -->
+    <section id="saved-section" class="section-block alt-surface">
+      <div class="container">
+        <div class="saved-tabs-row">
+          <button type="button" class="subtab-btn active" id="subtab-projects-btn">
+            Saqlangan loyihalar (<span id="subtab-proj-num">0</span>)
+          </button>
+          <button type="button" class="subtab-btn" id="subtab-favs-btn">
+            Sevimli dizaynlar (<span id="subtab-fav-num">0</span>)
+          </button>
+        </div>
+
+        <div id="saved-projects-panel" class="templates-grid"></div>
+        <div id="saved-favorites-panel" class="templates-grid hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FULL LOGO EDITOR STUDIO VIEW                                      -->
+  <!-- ===================================================================== -->
+  <section id="editor-view" class="editor-view hidden">
+    <div class="editor-shell">
+      <!-- Left Tools Panel -->
+      <aside class="editor-sidebar left-panel">
+        <div class="panel-top-bar">
+          <button type="button" id="back-to-home-btn" class="btn btn-secondary btn-sm">
+            <i data-lucide="arrow-left"></i>
+            <span>Chiqish</span>
+          </button>
+          <span class="editor-badge">CANVAS STUDIO</span>
+        </div>
+
+        <!-- Undo / Redo / Save / Export Actions -->
+        <div class="quick-history-bar">
+          <button type="button" id="undo-btn" class="tool-icon-btn" title="Undo (Ctrl+Z)">
+            <i data-lucide="undo-2"></i>
+          </button>
+          <button type="button" id="redo-btn" class="tool-icon-btn" title="Redo (Ctrl+Y)">
+            <i data-lucide="redo-2"></i>
+          </button>
+          <button type="button" id="save-project-btn" class="btn btn-secondary btn-sm flex-1">
+            <i data-lucide="save"></i>
+            <span>Saqlash</span>
+          </button>
+          <button type="button" id="open-export-modal-btn" class="btn btn-primary btn-sm flex-1">
+            <i data-lucide="download"></i>
+            <span>Yuklash</span>
+          </button>
+        </div>
+
+        <!-- Add Text & Shapes & Icons -->
+        <div class="editor-section">
+          <h4>Element qo‘shish</h4>
+          <div class="add-text-row">
+            <input type="text" id="new-text-input" placeholder="Yangi matn kiriting..." value="BRAND" />
+            <button type="button" id="add-text-btn" class="btn btn-primary btn-sm">
+              <i data-lucide="type"></i>
+              <span>Qo‘shish</span>
+            </button>
+          </div>
+
+          <span class="mini-label">Shakllar:</span>
+          <div class="shapes-btn-grid">
+            <button type="button" class="insert-chip" data-insert-shape="circle">
+              <i data-lucide="circle"></i><span>Doira</span>
+            </button>
+            <button type="button" class="insert-chip" data-insert-shape="square">
+              <i data-lucide="square"></i><span>Kvadrat</span>
+            </button>
+            <button type="button" class="insert-chip" data-insert-shape="triangle">
+              <i data-lucide="triangle"></i><span>Uchburchak</span>
+            </button>
+            <button type="button" class="insert-chip" data-insert-shape="hexagon">
+              <i data-lucide="hexagon"></i><span>Geksagon</span>
+            </button>
+            <button type="button" class="insert-chip" data-insert-shape="ring">
+              <i data-lucide="disc"></i><span>Halqa</span>
+            </button>
+            <button type="button" class="insert-chip" data-insert-shape="spark">
+              <i data-lucide="sparkles"></i><span>Yulduzcha</span>
+            </button>
+          </div>
+
+          <span class="mini-label">Tayyor ikonlar va belgilar:</span>
+          <div class="icons-picker-grid" id="icons-picker-grid"></div>
+        </div>
+
+        <!-- Background Colors & Transparent Option -->
+        <div class="editor-section">
+          <h4>Fon sozlamalari</h4>
+          <div class="bg-presets-row">
+            <button type="button" class="bg-swatch-btn transparent-check" data-bg="transparent" title="Shaffof fon">Shaffof</button>
+            <button type="button" class="bg-swatch-btn" data-bg="#ffffff" style="background:#ffffff" title="Oq"></button>
+            <button type="button" class="bg-swatch-btn" data-bg="#09090b" style="background:#09090b" title="Qora"></button>
+            <button type="button" class="bg-swatch-btn" data-bg="#7c3aed" style="background:#7c3aed" title="Binafsha"></button>
+            <button type="button" class="bg-swatch-btn" data-bg="#10b981" style="background:#10b981" title="Yashil"></button>
+            <button type="button" class="bg-swatch-btn" data-bg="linear-gradient(135deg,#7c3aed,#10b981)" style="background:linear-gradient(135deg,#7c3aed,#10b981)" title="Binafsha-Yashil Gradient"></button>
+          </div>
+          <div class="color-picker-line mt-2">
+            <label for="custom-bg-color">Maxsus fon rangi:</label>
+            <input type="color" id="custom-bg-color" value="#09090b" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Canvas Stage -->
+      <div class="editor-canvas-area">
+        <div class="canvas-toolbar">
+          <div class="project-name-wrap">
+            <i data-lucide="file-badge"></i>
+            <input type="text" id="project-title-input" value="Yangi Logo Loyihasi" aria-label="Loyiha nomi" />
+          </div>
+
+          <div class="zoom-controls">
+            <button type="button" id="zoom-out-btn" class="tool-icon-btn" title="Kichraytirish">
+              <i data-lucide="zoom-out"></i>
+            </button>
+            <span id="zoom-level-label" class="zoom-label">100%</span>
+            <button type="button" id="zoom-in-btn" class="tool-icon-btn" title="Kattalashtirish">
+              <i data-lucide="zoom-in"></i>
+            </button>
+            <button type="button" id="zoom-reset-btn" class="btn btn-secondary btn-sm">100%</button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="canvas-zoom-wrapper" id="canvas-zoom-wrapper">
+            <canvas id="logo-canvas" width="640" height="480"></canvas>
+          </div>
+        </div>
+
+        <div class="canvas-hint">
+          Sichqoncha bilan elementni suring • O‘ng panelda o‘lcham, burilish, shrift va ranglarni sozlang
+        </div>
+      </div>
+
+      <!-- Right Properties Inspector Panel -->
+      <aside class="editor-sidebar right-panel">
+        <div class="panel-top-bar">
+          <h4>Element xossalari</h4>
+          <div class="elem-actions-group">
+            <button type="button" id="duplicate-elem-btn" class="tool-icon-btn" title="Nusxa olish">
+              <i data-lucide="copy"></i>
+            </button>
+            <button type="button" id="delete-elem-btn" class="tool-icon-btn danger-btn" title="O‘chirish">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="no-selection-hint" class="empty-inspector">
+          <i data-lucide="mouse-pointer-click"></i>
+          <p>Tahrirlash uchun kanvasdagi elementni tanlang yoki yangi element qo‘shing.</p>
+        </div>
+
+        <div id="element-controls-form" class="hidden">
+          <!-- Text Specific Controls -->
+          <div id="text-only-controls" class="hidden">
+            <div class="form-group">
+              <label for="prop-text-content">Matn matni</label>
+              <input type="text" id="prop-text-content" />
+            </div>
+
+            <div class="form-group">
+              <label for="prop-font-family">Shrift turi</label>
+              <select id="prop-font-family" class="select-input">
+                <option value="Space Grotesk">Space Grotesk</option>
+                <option value="Syne">Syne</option>
+                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                <option value="JetBrains Mono">JetBrains Mono</option>
+                <option value="Georgia">Georgia Serif</option>
+              </select>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prop-font-size">Matn hajmi (<span id="prop-font-size-val">42</span>px)</label>
+                <input type="range" id="prop-font-size" min="16" max="140" value="42" />
+              </div>
+
+              <div class="form-group">
+                <label for="prop-font-weight">Qalinligi</label>
+                <select id="prop-font-weight" class="select-input">
+                  <option value="400">Ingichka (400)</option>
+                  <option value="600">O‘rta (600)</option>
+                  <option value="700" selected>Qalin (700)</option>
+                  <option value="800">Juda qalin (800)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Position, Scale & Rotation Controls -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prop-pos-x">Joyi X</label>
+              <input type="number" id="prop-pos-x" step="5" />
+            </div>
+            <div class="form-group">
+              <label for="prop-pos-y">Joyi Y</label>
+              <input type="number" id="prop-pos-y" step="5" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prop-scale">Kattalashtirish / Kichraytirish (<span id="prop-scale-val">100</span>%)</label>
+            <input type="range" id="prop-scale" min="25" max="260" value="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="prop-rotation">Aylantirish (<span id="prop-rotation-val">0</span>°)</label>
+            <input type="range" id="prop-rotation" min="-180" max="180" value="0" />
+          </div>
+
+          <!-- Solid & Gradient Color Controls -->
+          <div class="form-group">
+            <label for="prop-color-mode">Rang turi</label>
+            <select id="prop-color-mode" class="select-input">
+              <option value="solid">Oddiy rang</option>
+              <option value="gradient">Gradient rang</option>
+            </select>
+          </div>
+
+          <div id="solid-color-box" class="form-group">
+            <label for="prop-solid-color">Rangni tanlash</label>
+            <input type="color" id="prop-solid-color" value="#7c3aed" />
+          </div>
+
+          <div id="gradient-color-box" class="form-grid-2 hidden">
+            <div class="form-group">
+              <label for="prop-grad-start">1-rang</label>
+              <input type="color" id="prop-grad-start" value="#7c3aed" />
+            </div>
+            <div class="form-group">
+              <label for="prop-grad-end">2-rang</label>
+              <input type="color" id="prop-grad-end" value="#10b981" />
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. EXPORT MODAL (PNG, JPG, SVG, TRANSPARENT PNG)                      -->
+  <!-- ===================================================================== -->
+  <div id="export-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" id="close-export-modal-btn" class="icon-btn modal-close" aria-label="Yopish">
+        <i data-lucide="x"></i>
+      </button>
+      <span class="section-kicker">YUKLAB OLISH</span>
+      <h2>Logoni eksport qilish</h2>
+      <p class="muted-text mb-3">Kerakli formatni tanlang va tayyor logotipingizni yuklab oling.</p>
+
+      <div class="export-buttons-grid">
+        <button type="button" id="export-png-btn" class="export-option-btn">
+          <i data-lucide="image"></i>
+          <strong>PNG</strong>
+          <small>Yuqori sifatli rastr</small>
+        </button>
+
+        <button type="button" id="export-transparent-png-btn" class="export-option-btn">
+          <i data-lucide="layers"></i>
+          <strong>Shaffof PNG</strong>
+          <small>Fonsiz (Transparent)</small>
+        </button>
+
+        <button type="button" id="export-jpg-btn" class="export-option-btn">
+          <i data-lucide="file-image"></i>
+          <strong>JPG</strong>
+          <small>Qulay ixcham format</small>
+        </button>
+
+        <button type="button" id="export-svg-btn" class="export-option-btn">
+          <i data-lucide="file-code-2"></i>
+          <strong>SVG</strong>
+          <small>Vektor format</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
